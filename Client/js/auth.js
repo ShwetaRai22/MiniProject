@@ -118,7 +118,7 @@ adminLoginForm.addEventListener("submit", async function (event) {
 
         alert("Login successful!");
 
-        window.location.href = "../admin/admin-dashboard.html";
+        window.location.href = "../Admin/admin-dashboard.html";
 
     } catch (error) {
         console.error("Login error:", error);
