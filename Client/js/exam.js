@@ -38,7 +38,7 @@ let examSubmitted = false;
 let questions = [];
 let answers = [];
 let attemptId = null;
-
+let tabSwitchCount = 0;
 async function loadExamQuestions() {
     try {
         const params = new URLSearchParams(window.location.search);
@@ -328,8 +328,6 @@ confirmSubmit.addEventListener("click", () => {
 
 // Finish Examination
 
-
-
 async function finishExam() {
 
     // Prevent duplicate submissions
@@ -402,6 +400,18 @@ resultDone.addEventListener("click", () => {
     window.location.href = "dashboard.html";
 });
 
+// Monitor tab switching during examination
+document.addEventListener("visibilitychange", () => {
 
+    if (document.hidden && !examSubmitted && attemptId !== null) {
+
+        tabSwitchCount++;
+
+        if (tabSwitchCount >= 3) {
+            finishExam();
+        }
+    }
+
+});
 loadExamQuestions();
 
