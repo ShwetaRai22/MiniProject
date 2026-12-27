@@ -10,15 +10,20 @@ const authRouter=require('./routes/auth');
 const studentRouter=require('./routes/student');
 const adminRouter=require('./routes/admin');
 
-app.use(cors(
-    {origin:["https://legendary-space-couscous-4qwjv65pj5j9hgv4-5501.app.github.dev","https://shwetarai22.github.io", "http://127.0.0.1:5501",
-    "http://localhost:5500"],
-    credentials:true,
+app.use(cors({
+    origin: [
+        "http://127.0.0.1:5501",
+        "http://localhost:5500",
+        "https://shwetarai22.github.io",
+        "https://legendary-space-couscous-4qwjv65pj5j9hgv4-5501.app.github.dev"
+    ],
+    credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.use(express.static(path.join(__dirname, ".."), {
     dotfiles: "deny",
