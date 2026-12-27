@@ -31,6 +31,7 @@ app.use(express.static(path.join(__dirname, ".."), {
 }));
 
 app.set("trust proxy", 1);
+const isProduction = process.env.NODE_ENV === "production";
 app.use(session({
     name:"s_ID",
     secret:process.env.SESSION_SECRET_CODE,
@@ -38,8 +39,8 @@ app.use(session({
     saveUninitialized:false,
     cookie:{
         httpOnly:true,
-        secure:true,
-        sameSite:"none",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax"
         // maxAge:60*60*1000 //1hrs
     }
 }));
